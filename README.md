@@ -1,7 +1,7 @@
 # sphinx-covsight
 
 Author a verification plan as a Sphinx document, and extract it as a
-[covsight](https://covsight.io) testplan v1 artifact that is deterministic and
+[covsight](https://github.com/covsight/covsight) testplan v1 artifact that is deterministic and
 byte-stable.
 
 ```rst
@@ -77,7 +77,7 @@ next door to the plan it came from.  The
 [testbench](https://dvkit.org/covsight/sphinx-covsight/example/plan/testbench.html)
 are real source, elaborated by the test suite, so every citation in the example
 has something on the other end of it.  The source is in `docs/example/`; build
-the whole site with `docs/build.sh`.
+the whole site with `docs/build.sh`, which needs Graphviz's `dot` on `PATH`.
 
 ## Licence
 
