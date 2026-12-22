@@ -79,10 +79,14 @@ jobs:
         # package and the theme, but the example plan really does use MyST,
         # sphinx-needs, sphinx-systemverilog and sphinx-peakrdl -- that is the
         # point of it -- so the full `docs` extra is required here.
+        #
+        # sphinx-systemverilog is held back: 0.7.1 and later need SQLite 3.39,
+        # and the 22.04 runner image has 3.37. Remove the pin once that package
+        # works with older SQLite.
         run: |
           python3 -m venv /tmp/docsenv
           /tmp/docsenv/bin/pip install -q --upgrade pip
-          /tmp/docsenv/bin/pip install -q ".[docs]"
+          /tmp/docsenv/bin/pip install -q ".[docs]" "sphinx-systemverilog<0.7"
 
       - name: Build HTML docs
         # Via the script, not a bare sphinx-build: the main docs link into the
