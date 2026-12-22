@@ -28,6 +28,9 @@
 # dependency. What keeps the pin honest is a test
 # (`test_pinned_needs_json_matches_the_spec`) and a CI step, not this script.
 #
+# Needs Graphviz: the plan's testbench page draws inheritance diagrams with
+# `dot`, and because every build is strict, a missing `dot` fails the plan build.
+#
 # Usage:
 #   docs/build.sh [output-dir]      (default: docs/_build/html)
 

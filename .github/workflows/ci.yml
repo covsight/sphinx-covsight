@@ -96,6 +96,15 @@ jobs:
         if: matrix.deps == 'minimal'
         run: pip install -e ".[dev]"
 
+      # sphinx-systemverilog draws the example testbench's inheritance diagrams
+      # with `dot`, which the runner image does not carry. Without it Sphinx
+      # warns, and the strict site build in tests/test_docs.py fails.
+      - name: Install Graphviz
+        if: matrix.deps == 'all'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq graphviz
+
       - name: Install (all extras)
         if: matrix.deps == 'all'
         run: pip install -e ".[dev,sv,rdl,docs]"
@@ -134,6 +143,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # `dot` renders the example testbench's inheritance diagrams; docs/build.sh
+      # is strict, so a missing `dot` is a failed build.
+      - name: Install Graphviz
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq graphviz
       - run: pip install -e ".[dev,sv,rdl,docs]"
 
       - name: Build the example specification

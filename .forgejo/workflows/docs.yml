@@ -64,6 +64,14 @@ jobs:
           fi
           echo "OK: no internal identifiers in tracked files"
 
+      - name: Install Graphviz
+        # `dot` renders the example testbench's inheritance diagrams. The runner
+        # image does not carry it, and docs/build.sh is strict, so without it
+        # the build fails and nothing is published.
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq graphviz
+
       - name: Install
         # The published site is THREE Sphinx projects (see docs/build.sh): this
         # package's documentation, plus the example specification and the
