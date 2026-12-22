@@ -45,7 +45,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from sphinx.application import Sphinx
     from sphinx.environment import BuildEnvironment
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 #: Coverage-binding types the ``sv`` domain has an object kind for, and which
 #: leaf validation (D2) can therefore check.
